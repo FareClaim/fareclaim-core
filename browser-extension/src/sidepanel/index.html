@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FareClaim Side Panel</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="sp-header">
+      <div class="sp-brand">
+        <strong>FareClaim</strong>
+        <span id="sp-portal-status" class="sp-portal">Ready</span>
+      </div>
+      <div class="sp-tabs" role="tablist">
+        <button id="tab-scan" type="button" role="tab" aria-selected="true" class="sp-tab is-active">
+          Scan page
+        </button>
+        <button id="tab-queue" type="button" role="tab" aria-selected="false" class="sp-tab">
+          Claim queue
+        </button>
+      </div>
+    </header>
+
+    <main class="sp-main">
+      <section id="view-scan">
+        <div class="sp-actions">
+          <button id="btn-scan-page" type="button" class="btn btn-primary">Scan this page</button>
+          <button id="btn-copy-redacted" type="button" class="btn btn-secondary">Copy redacted JSON</button>
+        </div>
+        <p id="scan-status" class="sp-note">Open your travel history table, then click Scan this page.</p>
+        <div id="scan-results"></div>
+      </section>
+
+      <section id="view-queue" hidden>
+        <div class="sp-actions">
+          <button id="btn-clear-queue" type="button" class="btn btn-secondary">Clear queue</button>
+        </div>
+        <p id="queue-status" class="sp-note">No claims queued yet.</p>
+        <ul id="queue-list" class="sp-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

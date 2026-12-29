@@ -1,0 +1,25 @@
+{
+  "name": "@fareclaim/browser-extension",
+  "version": "2.0.0",
+  "description": "Manifest V3 Chrome & Edge Side Panel for scanning Australian transit portals and autofilling refund claims locally.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "package": "node package.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fareclaim/fare-engine": "file:../packages/fare-engine"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "esbuild": "^0.25.4",
+    "happy-dom": "^17.4.4",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "FareClaim: go card, Opal & Contactless Transit Refund Scanner",
+  "description": "Find missed tap-off default fares and duplicate charges on go card, Opal & contactless portals. Autofill refund claims locally.",
+  "version": "2.0.0",
+  "permissions": ["sidePanel", "storage", "activeTab"],
+  "host_permissions": [
+    "https://translink.com.au/*",
+    "https://www.translink.com.au/*",
+    "https://gocard.translink.com.au/*",
+    "https://ticketing.translink.com.au/*",
+    "https://transportnsw.info/*",
+    "https://www.transportnsw.info/*",
+    "https://www.opal.com.au/*",
+    "https://opal.com.au/*",
+    "https://fareclaim.app/*",
+    "https://www.fareclaim.app/*",
+    "https://v2.fareclaim.app/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none';"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://fareclaim.app/*",
+        "https://www.fareclaim.app/*",
+        "https://v2.fareclaim.app/*"
+      ],
+      "js": ["content-fareclaim.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://translink.com.au/*",
+        "https://www.translink.com.au/*",
+        "https://gocard.translink.com.au/*",
+        "https://ticketing.translink.com.au/*",
+        "https://transportnsw.info/*",
+        "https://www.transportnsw.info/*",
+        "https://www.opal.com.au/*",
+        "https://opal.com.au/*"
+      ],
+      "js": ["content-portal.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open FareClaim Side Panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}
