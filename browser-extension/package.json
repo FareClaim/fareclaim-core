@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/chrome": "^0.0.312",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.25.4",
     "happy-dom": "^17.4.4",
     "typescript": "~5.9.2",
